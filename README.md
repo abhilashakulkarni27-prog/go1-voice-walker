@@ -37,8 +37,8 @@ uv run scripts/bench.py                 # test bench at http://127.0.0.1:8000
 ```
 
 The tools, agent and bench load `checkpoints/2026-12-14_17-43-04/iter_1500.pt` by default
-(set in `src/robot_dog_1/robot.py`). Checkpoints are not in the repository, so train one first
-or point `CHECKPOINT` at your own.
+(set in `src/robot_dog_1/robot.py`). That one file is in the repository, so a fresh clone works
+straight away. All other checkpoints and the videos stay local.
 
 Every tunable number is in `src/robot_dog_1/config.py`.
 

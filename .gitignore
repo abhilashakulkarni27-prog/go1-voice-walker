@@ -13,7 +13,8 @@ wheels/
 # Virtual environment
 .venv
 
-# Training output: checkpoints, logs and videos stay local
+# Training output: checkpoints, logs and videos stay local.
+# Exception: checkpoints/2026-12-14_17-43-04/iter_1500.pt is force-added (the policy robot.py loads).
 runs/
 logs/
 checkpoints/
