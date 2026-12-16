@@ -1,0 +1,37 @@
+[project]
+name = "robot-dog-1"
+version = "0.1.0"
+description = "Unitree Go1 locomotion training with MuJoCo Warp and PyTorch"
+readme = "README.md"
+authors = [
+    { name = "Abhilash Kulkarni" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "imageio[ffmpeg]>=2.38.2",
+    "langchain-ollama>=1.2.0",
+    "mujoco==4.1.0",
+    "mujoco-warp==4.1.0",
+    "numpy>=2.5.5",
+    "openai-whisper>=20250625",
+    "torch==2.15.0",
+    "uvicorn>=0.58.0",
+    "warp-lang==1.20.1",
+]
+
+[project.scripts]
+robot-dog-1 = "robot_dog_1:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+# CUDA 13.2 build of PyTorch. "explicit" means only torch comes from this index.
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu132" }

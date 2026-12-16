@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Go1 LLM test bench</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="app">
+
+  <!-- Left: tabs -->
+  <aside id="left">
+    <nav class="tabs">
+      <button data-tab="llm" class="active">LLM</button>
+      <button data-tab="prompt">Prompt</button>
+      <button data-tab="tests">Tests</button>
+      <button id="fold" title="Fold this panel away">«</button>
+    </nav>
+
+    <section id="tab-llm" class="tab active">
+      <div class="seg" id="provider">
+        <label><input type="radio" name="provider" value="ollama"> Ollama (local)</label>
+        <label><input type="radio" name="provider" value="openai"> OpenAI-compatible</label>
+      </div>
+
+      <div class="only-ollama">
+        <label class="field">Model
+          <span class="row"><select id="ollama-model"></select><button id="refresh-models" title="Ask Ollama again">↻</button></span>
+        </label>
+        <p class="hint" id="models-error"></p>
+      </div>
+
+      <div class="only-openai">
+        <label class="field">Base URL
+          <input id="base-url" placeholder="empty = api.openai.com">
+        </label>
+        <p class="hint">Groq: https://api.groq.com/openai/v1 · OpenRouter: https://openrouter.ai/api/v1 ·
+          Gemini: https://generativelanguage.googleapis.com/v1beta/openai/</p>
+        <label class="field">Model <input id="openai-model" placeholder="e.g. gpt-4o-mini"></label>
+        <label class="field">API key <input id="api-key" type="password" autocomplete="off"></label>
+        <p class="hint" id="key-hint"></p>
+      </div>
+
+      <div class="grid2">
+        <label class="field">Temperature <input id="temperature" type="number" min="0" max="2" step="0.1"></label>
+        <label class="field">Max rounds <input id="max-rounds" type="number" min="1" max="50" step="1"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="thinking"> Thinking (Ollama reasoning)</label>
+      <label class="check"><input type="checkbox" id="remember"> Remember earlier commands</label>
+      <label class="check"><input type="checkbox" id="use-reminder"> Add the reminder to tool results</label>
+      <button id="apply-llm" class="primary">Apply</button>
+      <p class="hint">Apply starts a new, empty chat. The robot stays where it is.</p>
+    </section>
+
+    <section id="tab-prompt" class="tab">
+      <label class="field">Version
+        <span class="row"><select id="prompt-version"></select><span id="prompt-active" class="badge"></span></span>
+      </label>
+      <label class="field grow">System prompt <span class="count" id="prompt-count"></span>
+        <textarea id="prompt-text" spellcheck="false"></textarea>
+      </label>
+      <label class="field">Reminder (after every tool result)
+        <textarea id="reminder-text" class="short" spellcheck="false"></textarea>
+      </label>
+      <p class="hint">Reminder fields: {command} {done} {moves} {turns} {start}</p>
+      <div class="row">
+        <button id="prompt-use">Use (don't save)</button>
+        <button id="prompt-save" class="primary">Save as new version</button>
+      </div>
+    </section>
+
+    <section id="tab-tests" class="tab">
+      <div class="grid2">
+        <label class="field">Suite
+          <select id="suite">
+            <option value="tuning">tuning (65)</option>
+            <option value="held-out">held-out (15)</option>
+            <option value="all">all (80)</option>
+          </select></label>
+        <label class="field">Mode
+          <select id="suite-mode">
+            <option value="fast">fast (no pacing)</option>
+            <option value="watch">watch (real time)</option>
+          </select></label>
+      </div>
+      <button id="run-suite" class="primary">Run with the current LLM and prompt</button>
+      <p class="hint">Each test: reset, new chat, the command, then a grade from the true path.
+        Stop ends the whole suite. Click a row to see its cards.</p>
+      <label class="field">Results <select id="suite-show"></select></label>
+      <label class="field">Compare with <select id="suite-compare"></select></label>
+      <div id="suite-score"></div>
+      <table id="suite-table"></table>
+    </section>
+  </aside>
+
+  <!-- Centre: live view -->
+  <main id="centre">
+    <div id="viewbox">
+      <img id="view" alt="" draggable="false">
+      <div id="viewtools">
+        <label><input type="checkbox" id="follow" checked> follow</label>
+        <label><input type="checkbox" id="top" checked> top view</label>
+        <span id="fps"></span>
+      </div>
+      <div id="legend"><i class="true"></i> true path <i class="believed"></i> believed path</div>
+      <div id="offline">connecting…</div>
+    </div>
+    <div id="status"></div>
+    <div id="commandbar">
+      <button id="mic" title="Click, speak, click again (or press F2)">🎤</button>
+      <label class="check autosend" title="Send what Whisper heard at once, without checking it first"><input type="checkbox" id="auto-send"> auto-send</label>
+      <input id="text" placeholder="Tell the robot what to do, e.g. walk a 2 m square" autocomplete="off">
+      <button id="send" class="primary">Send</button>
+      <button id="stop" title="Esc">Stop</button>
+      <button id="reset">Reset</button>
+      <button id="clear-chat" title="The LLM forgets earlier commands">Clear chat</button>
+    </div>
+  </main>
+
+  <!-- Right: debug sidebar -->
+  <aside id="right">
+    <header><b>Debug</b><span id="llm-name" class="badge"></span>
+      <button id="expand-all" title="Open or close all commands">⇕</button><button id="clear-cards">Clear</button></header>
+    <div id="cards"></div>
+    <button id="latest">↓ latest</button>
+  </aside>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

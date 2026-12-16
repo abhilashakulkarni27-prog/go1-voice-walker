@@ -1,0 +1,1 @@
+The request was: "{command}". Done so far: {done} ({moves} moves, {turns} turns). {start} If that is the whole request, answer with one short sentence. Otherwise make only the next call.

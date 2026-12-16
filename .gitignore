@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtual environment
+.venv
+
+# Training output: checkpoints, logs and videos stay local
+runs/
+logs/
+checkpoints/
+*.pt
+*.mp4
+
+# Test bench: API key, local settings and run logs
+.env
+.env.*
+!.env.example
+bench_runs/
+bench_settings.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
