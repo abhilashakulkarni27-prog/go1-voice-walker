@@ -58,8 +58,8 @@ Known weak spots:
 I develop on Ubuntu with driver 595 and CUDA 13.2. The CPU mode is tested on Linux. The Windows and macOS setups have not been tried on real machines yet, so please open an issue if one breaks.
 
 ```bash
-git clone https://github.com/abhilashakulkarni27-prog/robot_dog_1.git
-cd robot_dog_1
+git clone https://github.com/abhilashakulkarni27-prog/go1-voice-walker.git
+cd go1-voice-walker
 ```
 
 Linux and macOS:
