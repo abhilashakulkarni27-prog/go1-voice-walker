@@ -28,9 +28,9 @@ def load(name):
     """(prompt, reminder) of a saved version."""
     if not re.fullmatch(r"v\d+", name):
         raise ValueError(f"bad version name {name!r}")
-    prompt = (FOLDER / f"{name}.txt").read_text()
+    prompt = (FOLDER / f"{name}.txt").read_text(encoding="utf-8")
     reminder_file = FOLDER / f"{name}.reminder.txt"
-    reminder = reminder_file.read_text() if reminder_file.exists() else REMINDER
+    reminder = reminder_file.read_text(encoding="utf-8") if reminder_file.exists() else REMINDER
     return prompt, reminder
 
 
@@ -40,6 +40,6 @@ def save(prompt, reminder, name=None):
     if name is None:
         numbers = [int(p.stem[1:]) for p in FOLDER.glob("v*.txt") if re.fullmatch(r"v\d+", p.stem)]
         name = f"v{max(numbers, default=0) + 1}"
-    (FOLDER / f"{name}.txt").write_text(prompt)
-    (FOLDER / f"{name}.reminder.txt").write_text(reminder)
+    (FOLDER / f"{name}.txt").write_text(prompt, encoding="utf-8")
+    (FOLDER / f"{name}.reminder.txt").write_text(reminder, encoding="utf-8")
     return name

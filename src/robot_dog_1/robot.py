@@ -9,10 +9,11 @@ Units: metres, seconds and degrees. x is forward and y is left when the heading 
 
 import math
 import os
+import sys
 from dataclasses import dataclass, replace
-from pathlib import Path
 
-os.environ.setdefault("MUJOCO_GL", "egl")  # draw without a window (set before mujoco)
+if sys.platform == "linux":  # Windows and macOS choose their own way to draw
+    os.environ.setdefault("MUJOCO_GL", "egl")  # draw without a window (set before mujoco)
 
 import imageio
 import mujoco
@@ -20,13 +21,12 @@ import numpy as np
 import torch
 from PIL import Image, ImageDraw, ImageFont
 
+from robot_dog_1 import weights
 from robot_dog_1.config import EnvConfig, PPOConfig, VideoConfig
 from robot_dog_1.env import CONTROL_DT, Go1Env
 from robot_dog_1.networks import ActorCritic
 
-CHECKPOINT = (
-    Path(__file__).resolve().parents[2] / "checkpoints" / "2026-12-14_17-43-04" / "iter_1500.pt"
-)
+CHECKPOINT = weights.default_checkpoint()
 SMOOTHING = 0.1  # share of each new speed in the smoothed speed (an average over ~0.2 s)
 STILL_SPEED = 0.05  # m/s, slower than this counts as standing
 STILL_TURN = 3.0  # deg/s
@@ -49,7 +49,9 @@ class RobotState:
 class Robot:
     """One robot: simulator + policy + dead reckoning."""
 
-    def __init__(self, checkpoint=CHECKPOINT, video_path=None, device="cuda:0"):
+    def __init__(self, checkpoint=CHECKPOINT, video_path=None, device=None):
+        # Without an NVIDIA GPU the CPU is enough for one robot (training is not)
+        device = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
         self.device = device
         # The environment builds the observation, so it is the same as in training
         self.env = Go1Env(replace(EnvConfig(), episode_steps=10**9), num_envs=1, device=device)
@@ -57,7 +59,7 @@ class Robot:
         cfg = PPOConfig()
         self.model = ActorCritic(cfg.obs_dim, cfg.act_dim).to(device)
         # This also loads the mean and std that normalize the observations
-        self.model.load_weights(torch.load(checkpoint, map_location=device))
+        self.model.load_weights(weights.load(checkpoint, device))
 
         self.state = RobotState()
         # Only for testing: the exact pose, and where the current origin is in the world

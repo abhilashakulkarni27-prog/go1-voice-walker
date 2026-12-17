@@ -184,7 +184,7 @@ def create_app():
         try:
             return await asyncio.to_thread(voice.transcribe, audio)
         except ImportError:
-            raise HTTPException(500, "Whisper is not installed: run  uv add openai-whisper")
+            raise HTTPException(500, "Whisper is not installed: run  uv sync --extra voice")
         except Exception as error:
             raise HTTPException(500, f"{type(error).__name__}: {error}")
 

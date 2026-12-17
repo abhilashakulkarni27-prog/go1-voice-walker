@@ -1,0 +1,2 @@
+# The setup script for Linux and macOS must keep Unix line endings, also in a Windows clone
+*.sh text eol=lf

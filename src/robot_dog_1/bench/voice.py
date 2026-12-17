@@ -53,6 +53,7 @@ def _decode(audio_bytes):
 
 
 def _load():
+    """The Whisper model, loaded (and the first time ever, downloaded) when it is needed."""
     global _model, _device
     if _model is None:
         import whisper  # imported here, so the bench starts fast and works without it

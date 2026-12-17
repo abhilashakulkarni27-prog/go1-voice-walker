@@ -1,8 +1,10 @@
 [project]
 name = "robot-dog-1"
 version = "0.1.0"
-description = "Unitree Go1 locomotion training with MuJoCo Warp and PyTorch"
+description = "A Unitree Go1 that walks from voice commands: own PPO in MuJoCo Warp, driven by a small local LLM"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Abhilash Kulkarni" }
 ]
@@ -14,24 +16,28 @@ dependencies = [
     "mujoco==4.1.0",
     "mujoco-warp==4.1.0",
     "numpy>=2.5.5",
-    "openai-whisper>=20250625",
+    "safetensors>=0.8.0",
     "torch==2.15.0",
     "uvicorn>=0.58.0",
     "warp-lang==1.20.1",
 ]
 
-[project.scripts]
-robot-dog-1 = "robot_dog_1:main"
+# Voice input for the test bench: uv sync --extra voice
+[project.optional-dependencies]
+voice = [
+    "openai-whisper>=20250625",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
 
 # CUDA 13.2 build of PyTorch. "explicit" means only torch comes from this index.
+# macOS has no CUDA, so there torch comes from PyPI.
 [[tool.uv.index]]
 name = "pytorch-cu132"
 url = "https://download.pytorch.org/whl/cu132"
 explicit = true
 
 [tool.uv.sources]
-torch = { index = "pytorch-cu132" }
+torch = { index = "pytorch-cu132", marker = "sys_platform != 'darwin'" }

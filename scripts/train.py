@@ -11,11 +11,13 @@ weights (iter_0100.pt) and a 20 s video of that policy (iter_0100.mp4).
 import argparse
 import csv
 import os
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
 
-os.environ.setdefault("MUJOCO_GL", "egl")  # draw videos without a window (set before mujoco)
+if sys.platform == "linux":  # Windows and macOS choose their own way to draw
+    os.environ.setdefault("MUJOCO_GL", "egl")  # draw videos without a window (set before mujoco)
 
 import torch
 import warp as wp

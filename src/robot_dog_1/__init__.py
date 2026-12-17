@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from robot-dog-1!")
+"""A Unitree Go1 that learns to walk in simulation and takes orders in plain English."""

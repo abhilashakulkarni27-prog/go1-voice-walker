@@ -17,10 +17,12 @@ command changes suddenly or by at most 4 or 2 units per second.
 import argparse
 import csv
 import os
+import sys
 from dataclasses import replace
 from pathlib import Path
 
-os.environ.setdefault("MUJOCO_GL", "egl")  # draw without a window (set before mujoco)
+if sys.platform == "linux":  # Windows and macOS choose their own way to draw
+    os.environ.setdefault("MUJOCO_GL", "egl")  # draw without a window (set before mujoco)
 
 import torch
 import warp as wp

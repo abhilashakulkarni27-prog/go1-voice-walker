@@ -16,18 +16,21 @@ import argparse
 import csv
 import os
 import random
+import sys
 from pathlib import Path
 
-os.environ.setdefault("MUJOCO_GL", "egl")  # draw without a window (set before mujoco)
+if sys.platform == "linux":  # Windows and macOS choose their own way to draw
+    os.environ.setdefault("MUJOCO_GL", "egl")  # draw without a window (set before mujoco)
 
 import torch
 import warp as wp
 
+from robot_dog_1 import weights
 from robot_dog_1.config import EnvConfig, PPOConfig, VideoConfig
 from robot_dog_1.networks import ActorCritic
 from robot_dog_1.video import VideoRecorder, describe
 
-DEVICE = "cuda:0"
+DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 CHECKPOINTS = Path(__file__).resolve().parents[1] / "checkpoints"
 
 # (seconds, vx, vy, yaw). 50 s in total.
@@ -129,7 +132,7 @@ def main():
     wp.config.log_level = wp.LOG_WARNING  # hide kernel loading messages
     cfg = PPOConfig()
     model = ActorCritic(cfg.obs_dim, cfg.act_dim).to(DEVICE)
-    model.load_weights(torch.load(path, map_location=DEVICE))
+    model.load_weights(weights.load(path, DEVICE))
 
     env_cfg = EnvConfig()
     if args.random:
