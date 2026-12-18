@@ -10,17 +10,7 @@ These are real runs of qwen3:8b. It picks the tools, the speed changes and the w
 
 ## How it works
 
-```mermaid
-flowchart LR
-    V["Voice<br/>(Whisper, local)"] --> L
-    T["Typed command"] --> L
-    L["LLM<br/>(qwen3:8b in Ollama)"] -->|"tool call: move, turn, arc..."| R["Robot tools<br/>(path, speed, stopping)"]
-    R -->|"result and estimated pose"| L
-    R -->|"vx, vy, yaw rate<br/>50 times per second"| P["Walking policy<br/>(MLP trained with PPO)"]
-    P -->|"12 joint targets"| S["Go1 in MuJoCo Warp"]
-    S -->|"48 observations"| P
-    S -->|"measured speeds"| R
-```
+![Voice or text goes to the LLM, which calls robot tools; the tools command the walking policy, which drives the Go1 in MuJoCo Warp](docs/architecture.svg)
 
 The LLM picks one tool at a time and reads the result before it picks the next. Each tool steers the walking policy until the movement is done and the robot stands still. The tools only know the position the robot works out from its own measured speeds. The simulator's exact pose is used for grading and for the picture.
 
