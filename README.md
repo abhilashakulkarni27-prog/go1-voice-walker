@@ -2,9 +2,11 @@
 
 A Unitree Go1 that walks from voice commands: locomotion trained from scratch with my own PPO in MuJoCo Warp, driven by a small local LLM through closed-loop tools.
 
-![The LLM turns one sentence into tool calls and the Go1 walks a figure eight](docs/demo.gif)
+![qwen3:8b moves sideways, runs, spins and walks back to the start](docs/demo_return.gif)
 
-This is a real run of qwen3:8b. Playback is twice as fast as real time, and the time the LLM spends answering is cut out.
+![qwen3:8b runs, circles a point slowly and returns](docs/demo_circle.gif)
+
+These are real runs of qwen3:8b. It picks the tools, the speed changes and the way back by itself. Playback is 2.5 and 3 times faster than real time, and the time the LLM spends answering is cut out.
 
 ## How it works
 
